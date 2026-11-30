@@ -3899,3 +3899,31 @@ html.gwf-menu-open body { overflow: hidden; }
     .gwf-suggest a { flex-direction: column; gap: 0.15rem; }
     .gwf-suggest-type { flex-basis: auto; }
 }
+
+/* Aviso de cookies (Complianz, 2026-11-30): colores y letra de la marca. Las variables se redefinen en el propio aviso,
+   así que mandan sobre las de :root que imprime el plugin. «Rechazar» igual de visible que «Aceptar». */
+.cmplz-cookiebanner,
+#cmplz-manage-consent {
+	--cmplz_banner_border_radius: 16px;
+	--cmplz_text_color: #37425f;
+	--cmplz_hyperlink_color: var(--color-navy, #0049db);
+	--cmplz_title_font_size: 17px;
+	--cmplz_text_font_size: 14px;
+	--cmplz_link_font_size: 13px;
+	--cmplz_category_body_font_size: 13px;
+	--cmplz_button_font_size: 15px;
+	--cmplz_button_border_radius: 999px;
+	--cmplz_button_accept_background_color: var(--color-navy, #0049db);
+	--cmplz_button_accept_border_color: var(--color-navy, #0049db);
+	--cmplz_button_accept_text_color: #ffffff;
+	--cmplz_button_deny_background_color: #eaf2fd;
+	--cmplz_button_deny_border_color: #c9dcf8;
+	--cmplz_button_deny_text_color: var(--color-navy, #0049db);
+	--cmplz_button_settings_background_color: #ffffff;
+	--cmplz_button_settings_border_color: #c9dcf8;
+	--cmplz_button_settings_text_color: var(--color-navy, #0049db);
+	--cmplz_slider_active_color: var(--color-navy, #0049db);
+}
+.cmplz-cookiebanner { font-family: inherit; box-shadow: 0 10px 40px rgba(7, 25, 43, 0.18); }
+.cmplz-cookiebanner .cmplz-title { font-weight: 700; color: var(--color-dark, #0a0e16); }
+.cmplz-cookiebanner .cmplz-btn { font-weight: 600; }

@@ -36,7 +36,7 @@
 			        <div class="container footer-bottom reveal-item">
 			            <p class="copyright">Copyright © 2026 Growing Family. Todos los derechos reservados.</p>
 			            <p class="medical-disclaimer">
-			                Growing Family es un ecosistema informativo diseñado para orientar a las familias en la crianza. El contenido de este sitio, la app y sus recursos no sustituye el consejo, diagnóstico o tratamiento de profesionales de la salud o especialistas médicos. El uso de esta plataforma implica la aceptación de nuestros <a href="<?php echo esc_url( home_url( '/terminos-y-condiciones/' ) ); ?>">Términos y condiciones</a> y <a href="<?php echo esc_url( home_url( '/poltica-de-privacidad/' ) ); ?>">Política de privacidad</a>.
+			                Growing Family es un ecosistema informativo diseñado para orientar a las familias en la crianza. El contenido de este sitio, la app y sus recursos no sustituye el consejo, diagnóstico o tratamiento de profesionales de la salud o especialistas médicos. El uso de esta plataforma implica la aceptación de nuestros <a href="<?php echo esc_url( home_url( '/terminos-y-condiciones/' ) ); ?>">Términos y condiciones</a>, <a href="<?php echo esc_url( home_url( '/poltica-de-privacidad/' ) ); ?>">Política de privacidad</a><?php if ( get_page_by_path( 'politica-de-cookies' ) ) : // La crea Complianz (aviso de cookies). ?> y <a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>">Política de cookies</a><?php endif; ?>.
 			            </p>
 			        </div>
 			    </footer>
