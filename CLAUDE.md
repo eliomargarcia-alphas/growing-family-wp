@@ -77,6 +77,17 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   desde Cloudflare (Cache Rules) o con la opción de SG Optimizer, y probar con una petición condicional
   (If-None-Match) seguida de una normal: la normal debe devolver 200 con cuerpo.
 - Google Analytics se carga en la primera interacción o 5 s tras `load` (snippet en header.php).
+- Aviso de cookies (2026-11-30, staging3 y producción): plugin **Complianz** gratuito (no se versiona), criterio europeo (opt-in) para todas
+  las visitas, sin cuenta en complianz.io (escaneo y cookiedatabase sin activar; servicios y cookies `_ga`/`_ga_*` declarados a mano).
+  Consent Mode v2 (de pago en Complianz) lo hace nuestro snippet de header.php: `gtag('consent','default', denied)` + escucha
+  `cmplz_fire_categories` (statistics → analytics_storage, marketing → ad_*). El `<script>` lleva `data-category="functional"` para que el
+  bloqueador de Complianz no lo toque. Sin Complianz activo el snippet queda como antes.
+  Complianz no tiene es_CO: `gwf_complianz_es_fallback()` carga su es_ES (`wp language plugin install complianz-gdpr es_ES` en cada entorno).
+  Página «Política de cookies» (`/politica-de-cookies/`, ID 2399 staging3 / 2356 producción, bloque `complianz/document`, plantilla legal),
+  en «Legal» de los menús 54 y 55 y en el pie (`footer.php`, solo si la página existe). En esa página, sin Easy TOC y la finalidad en español
+  (filtros en functions.php). Estilos del aviso: variables `--cmplz_*` al final de `style.css`. Textos del aviso: Complianz → Consent Banner → Texts.
+  La configuración de producción se copió de staging3 con `wp eval-file` (opciones `cmplz_*` + tablas `cmplz_cookiebanners/services/cookies`).
+  Backups: `~/backups/staging3-db-antes-cookies-20261130-200138.sql.gz`, `~/backups/db-antes-cookies-20261130-203736.sql.gz`.
 
 ## Blog (capa 5) — preparado, sin publicar
 - URLs: entradas en `/blog/<slug>/`, categorías en `/blog/tema/<slug>/`, etiquetas en `/blog/etiqueta/<slug>/` (2026-10-22).
