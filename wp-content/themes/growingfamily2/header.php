@@ -20,12 +20,30 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" >
 		<meta name="color-scheme" content="light">
 		<link rel="profile" href="https://gmpg.org/xfn/11">
-		<?php if ( 'growing.family' === wp_parse_url( home_url(), PHP_URL_HOST ) ) : // Analytics solo en producción, nunca en staging ?>
+		<?php
+		$gwf_ga_live = 'growing.family' === wp_parse_url( home_url(), PHP_URL_HOST ); // Analytics solo en producción, nunca en staging.
+		$gwf_consent = class_exists( 'COMPLIANZ' ); // Con el aviso de cookies (Complianz), Analytics espera al consentimiento.
+		if ( $gwf_ga_live || $gwf_consent ) :
+			?>
 		<!-- Google tag (gtag.js): la cola dataLayer se crea al instante; la librería se descarga en la primera
-		     interacción (scroll, toque, clic, tecla) o a los 5 s de cargar la página, para no competir con el renderizado. -->
-		<script>
+		     interacción (scroll, toque, clic, tecla) o a los 5 s de cargar la página, para no competir con el renderizado.
+		     data-category="functional": Complianz no lo bloquea; el consentimiento lo gestiona Consent Mode v2 (abajo). -->
+		<script data-category="functional">
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
+		<?php if ( $gwf_consent ) : ?>
+		  // Consent Mode v2 (avanzado): todo denegado hasta que la visita acepte en el aviso de Complianz. Sin consentimiento,
+		  // GA4 no guarda cookies y solo recibe señales anónimas. Complianz lanza cmplz_fire_categories al cargar (consentimiento
+		  // guardado) y cada vez que la visita acepta, rechaza o cambia sus preferencias.
+		  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+		  document.addEventListener('cmplz_fire_categories', function (e) {
+		    var c = (e.detail && e.detail.categories) || [];
+		    var stats = c.indexOf('statistics') > -1 ? 'granted' : 'denied';
+		    var ads = c.indexOf('marketing') > -1 ? 'granted' : 'denied';
+		    gtag('consent', 'update', { analytics_storage: stats, ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+		  });
+		<?php endif; ?>
+		<?php if ( $gwf_ga_live ) : ?>
 		  gtag('js', new Date());
 
 		  gtag('config', 'G-VDD509FKDM');
@@ -44,6 +62,7 @@
 		    events.forEach(function (e) { window.addEventListener(e, loadGtag, { passive: true, once: true }); });
 		    window.addEventListener('load', function () { setTimeout(loadGtag, 5000); });
 		  })();
+		<?php endif; ?>
 		</script>
 		<?php endif; ?>
 
