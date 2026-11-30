@@ -56,6 +56,21 @@ function gwf_page_uses_ulike() {
 	return is_page_template( array( 'templates/template-ancho-completo.php', 'templates/template-cientifico.php', 'templates/template-tipo-carta.php' ) );
 }
 
+/**
+ * Aviso de cookies (Complianz): el plugin no tiene traducción al español de Colombia (es_CO, el idioma del sitio) y saldría
+ * en inglés. Si falta la de es_CO, carga la de España (es_ES), instalada con `wp language plugin install complianz-gdpr es_ES`.
+ */
+function gwf_complianz_es_fallback() {
+	if ( 'es_CO' !== determine_locale() ) {
+		return;
+	}
+	$base = WP_LANG_DIR . '/plugins/complianz-gdpr-';
+	if ( ! file_exists( $base . 'es_CO.mo' ) && file_exists( $base . 'es_ES.mo' ) ) {
+		load_textdomain( 'complianz-gdpr', $base . 'es_ES.mo', 'es_CO' );
+	}
+}
+add_action( 'init', 'gwf_complianz_es_fallback', 1 );
+
 function gwf_trim_plugin_assets() {
 	if ( is_admin() ) {
 		return;

@@ -3927,3 +3927,10 @@ html.gwf-menu-open body { overflow: hidden; }
 .cmplz-cookiebanner { font-family: inherit; box-shadow: 0 10px 40px rgba(7, 25, 43, 0.18); }
 .cmplz-cookiebanner .cmplz-title { font-weight: 700; color: var(--color-dark, #0a0e16); }
 .cmplz-cookiebanner .cmplz-btn { font-weight: 600; }
+/* Textos solo para lectores de pantalla del aviso y de la página de cookies (el tema no oculta .screen-reader-text en general) */
+.cmplz-cookiebanner .screen-reader-text,
+.cmplz-document .screen-reader-text,
+#cmplz-manage-consent .screen-reader-text {
+	position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+	clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
