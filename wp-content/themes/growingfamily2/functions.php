@@ -75,12 +75,11 @@ add_action( 'init', 'gwf_complianz_es_fallback', 1 );
 function gwf_is_cookie_policy() {
 	return is_page( 'politica-de-cookies' );
 }
-add_filter(
-	'ez_toc_maybe_apply_the_content_filter',
-	function ( $apply ) {
-		return gwf_is_cookie_policy() ? false : $apply;
-	}
-);
+function gwf_no_toc_on_cookie_policy( $apply ) {
+	return gwf_is_cookie_policy() ? false : $apply;
+}
+add_filter( 'ez_toc_maybe_apply_the_content_filter', 'gwf_no_toc_on_cookie_policy' ); // Nombre antiguo.
+add_filter( 'eztoc_maybe_apply_the_content_filter', 'gwf_no_toc_on_cookie_policy' ); // El que manda desde Easy TOC 2.x.
 add_filter(
 	'the_content',
 	function ( $content ) {
