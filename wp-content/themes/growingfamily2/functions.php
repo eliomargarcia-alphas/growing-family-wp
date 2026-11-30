@@ -71,6 +71,32 @@ function gwf_complianz_es_fallback() {
 }
 add_action( 'init', 'gwf_complianz_es_fallback', 1 );
 
+/** Página «Política de cookies» (la genera Complianz): sin el índice de Easy TOC y con la finalidad de las cookies en español. */
+function gwf_is_cookie_policy() {
+	return is_page( 'politica-de-cookies' );
+}
+add_filter(
+	'ez_toc_maybe_apply_the_content_filter',
+	function ( $apply ) {
+		return gwf_is_cookie_policy() ? false : $apply;
+	}
+);
+add_filter(
+	'the_content',
+	function ( $content ) {
+		if ( ! gwf_is_cookie_policy() ) {
+			return $content;
+		}
+		// Complianz guarda la finalidad en inglés y solo la traduce con WPML o Polylang.
+		return str_replace(
+			array( '<p>Statistics</p>', '>Statistics<', '>Functional<', '>Marketing<', '>Preferences<' ),
+			array( '<p>Estadísticas</p>', '>Estadísticas<', '>Funcionales<', '>Marketing<', '>Preferencias<' ),
+			$content
+		);
+	},
+	99
+);
+
 function gwf_trim_plugin_assets() {
 	if ( is_admin() ) {
 		return;
