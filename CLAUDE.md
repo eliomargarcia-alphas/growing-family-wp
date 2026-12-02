@@ -184,6 +184,9 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   «Área del comité» (Revisión clínica, Pedagogía, Redacción y producción, Fundador); textos de los bloques = campos de la página.
   Schema AboutPage + Organization `#/schema/comite-editorial` con `member`. Botones de empresa (`/acerca-de/empresa/`, ID 2324),
   política editorial (`/politica-editorial/`, ID 2325) y método solo si la página existe. Las tres páginas son de staging3, con textos borrador.
+  Producción (2026-12-02): copiadas de staging3 **en borrador** (autor equipo-editorial): empresa 2360, política editorial 2361,
+  testimonios 2362 (/acerca-de/testimonios/) y comité 2363 (su «Página de empresa» apunta a 2360). Backup `~/backups/db-antes-paginas-borrador-20261202-140840.sql.gz`.
+  Al publicarlas se activan solos los enlaces (testimonios bajo el carrusel de la portada, botones del comité y de la política).
 - Usuarios de prueba en staging3: `prueba-revisora` (rol Revisor experto, ficha pública, comité), `prueba-redactor` (autor, ficha pública, redacta;
   autor de la guía 2309, antes era `equipo-editorial`) y `equipo-editorial` (editor), sin contraseña conocida.
 
