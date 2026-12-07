@@ -460,6 +460,9 @@ require get_template_directory() . '/inc/gwf-blog.php';
 // Guías (plugin gwf-guias): piezas de presentación compartidas por sus plantillas.
 require get_template_directory() . '/inc/gwf-guias-view.php';
 
+/* Textos editables de las páginas hechas con plantilla PHP (portada, El método, Acerca de…) */
+require get_template_directory() . '/inc/gwf-page-texts.php';
+
 /* Búsqueda del sitio (search.php) */
 require get_template_directory() . '/inc/gwf-search.php';
 

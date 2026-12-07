@@ -4,9 +4,9 @@
  * (?tipo=cuentos|guias|actividades|blog|paginas) y las tarjetas de los listados.
  *
  * Además del título, el extracto y el texto, cada palabra se busca en los campos de guías, pilares, actividades, cuentos
- * y comité (GWF_SEARCH_META_KEYS), en la descripción y frase clave de Yoast y en los nombres de temas, edades,
- * emociones, situaciones, «qué trabaja», categorías y etiquetas. Las páginas hechas con plantilla PHP solo tienen en la
- * base de datos su título y su descripción de Yoast. Quedan fuera la portada, la página del blog, lo marcado «noindex»,
+ * y comité (GWF_SEARCH_META_KEYS), en los textos editables de las páginas de plantilla PHP (prefijo GWF_PT_PREFIX), en la descripción y frase clave de Yoast y en los nombres de temas, edades,
+ * emociones, situaciones, «qué trabaja», categorías y etiquetas. Las páginas hechas con plantilla PHP
+ * tienen sus textos en campos (inc/gwf-page-texts.php). Quedan fuera la portada, la página del blog, lo marcado «noindex»,
  * las páginas legales (privacidad y términos), la del comité y la de la política editorial (GWF_SEARCH_HIDDEN_PAGES).
  *
  * Ajax Search Lite sustituía los resultados de la búsqueda principal por los suyos (vacíos): aquí se le quita esa
@@ -123,7 +123,9 @@ function gwf_search_where( $search, $query ) {
 	global $wpdb;
 	$keys  = "'" . implode( "','", array_map( 'esc_sql', GWF_SEARCH_META_KEYS ) ) . "'";
 	$taxes = "'" . implode( "','", array_map( 'esc_sql', GWF_SEARCH_TAXONOMIES ) ) . "'";
-	$parts = array();
+	// Textos editables de las páginas de plantilla PHP (inc/gwf-page-texts.php): todas las claves con su prefijo.
+	$pg_keys = $wpdb->esc_like( defined( 'GWF_PT_PREFIX' ) ? GWF_PT_PREFIX : 'gwf_pg_' ) . '%';
+	$parts   = array();
 	foreach ( $terms as $term ) {
 		$term = trim( (string) $term );
 		if ( '' === $term || '-' === $term[0] ) {
@@ -132,11 +134,12 @@ function gwf_search_where( $search, $query ) {
 		$like    = '%' . $wpdb->esc_like( $term ) . '%';
 		$parts[] = $wpdb->prepare(
 			"({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.post_content LIKE %s"
-			. " OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} gwf_sm WHERE gwf_sm.post_id = {$wpdb->posts}.ID AND gwf_sm.meta_key IN ({$keys}) AND gwf_sm.meta_value LIKE %s)" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- claves fijas escapadas arriba.
+			. " OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} gwf_sm WHERE gwf_sm.post_id = {$wpdb->posts}.ID AND (gwf_sm.meta_key IN ({$keys}) OR gwf_sm.meta_key LIKE %s) AND gwf_sm.meta_value LIKE %s)" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- claves fijas escapadas arriba.
 			. " OR EXISTS (SELECT 1 FROM {$wpdb->term_relationships} gwf_tr JOIN {$wpdb->term_taxonomy} gwf_tt ON gwf_tt.term_taxonomy_id = gwf_tr.term_taxonomy_id JOIN {$wpdb->terms} gwf_t ON gwf_t.term_id = gwf_tt.term_id WHERE gwf_tr.object_id = {$wpdb->posts}.ID AND gwf_tt.taxonomy IN ({$taxes}) AND gwf_t.name LIKE %s))",
 			$like,
 			$like,
 			$like,
+			$pg_keys,
 			$like,
 			$like
 		);
