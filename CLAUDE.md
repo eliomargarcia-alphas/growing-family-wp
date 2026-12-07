@@ -97,7 +97,13 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   Formato en textos: `**negrita**`, `*cursiva*`, saltos de línea y HTML sencillo (b, i, strong, em, br, span, a).
   Esas páginas usan el editor clásico sin caja de contenido. La búsqueda mira también `gwf_pg_*`.
   Al pasar una página: comparar el HTML renderizado antes y después (`render-page.php` por SSH) y luego `wp eval 'gwf_pt_fill_all();'` en cada entorno.
-- Hecha: portada (staging3, 74 campos; backup `~/backups/staging3-postmeta-antes-textos-portada-20261207-130313.sql.gz`).
+- Staging3 (2026-12-07): las 6 páginas (portada a mano; el resto generado desde el texto original con un conversor: claves `sN_titulo_k`,
+  `sN_texto_k`, `sN_sub_k`, `sN_boton_k(_url)`, `sN_imagen_k`, `sN_lista_k`). Formularios, migas e iconos siguen en el código.
+  Comprobado: texto, imágenes y enlaces idénticos antes/después (las únicas diferencias de HTML: `<ul>` fuera de un `<p>` y un `;` del style).
+  Backups: `~/backups/staging3-postmeta-antes-textos-portada-20261207-130313.sql.gz` y `…-textos-paginas-20261207-131347.sql.gz`.
+- Pie: Apariencia → Textos del pie (opción `gwf_footer_texts`, `gwf_footer_text()`): frase, texto, título de enlaces, copyright y aviso legal.
+  Los enlaces del pie siguen en `footer.php`.
+- Producción: pendiente (desplegar y `wp eval 'gwf_pt_fill_all();'` con backup de postmeta antes).
 
 ## Blog (capa 5) — preparado, sin publicar
 - URLs: entradas en `/blog/<slug>/`, categorías en `/blog/tema/<slug>/`, etiquetas en `/blog/etiqueta/<slug>/` (2026-10-22).

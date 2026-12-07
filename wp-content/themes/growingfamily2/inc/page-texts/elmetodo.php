@@ -84,7 +84,7 @@ return array(
 	's10_texto_2' => array( '10. Un método para que estar sea lo fácil', 'Texto 2', 'p', 'Por eso es un método, y nunca una fórmula mágica. La estructura la diseñamos entre especialistas en desarrollo, pedagogía y microlearning —y madres y padres como tú—. El resto lo pones tú.' ),
 	's10_boton_1' => array( '10. Un método para que estar sea lo fácil', 'Botón 1: texto', 't', 'Unirme a la lista de espera' ),
 	's10_boton_1_url' => array( '10. Un método para que estar sea lo fácil', 'Botón 1: enlace', 'u', 'https://growing.family/lista-de-espera/#ingresar-lista-espera' ),
-	's11_texto_1' => array( '11. Sección', 'Texto 1', 'p', '¿Quieres conocer a quienes están detrás? <a href="https://growing.family/acerca-de/" class="text-white" style="text-decoration: underline;">Conócenos</a>' ),
-	's11_boton_1' => array( '11. Sección', 'Botón 1: texto', 't', '¿Por qué justo de los 4 a los 6 años?' ),
-	's11_boton_1_url' => array( '11. Sección', 'Botón 1: enlace', 'u', 'https://growing.family/acerca-de/la-edad-extraordinaria/' ),
+	's11_texto_1' => array( '11. Enlaces del final', 'Texto 1', 'p', '¿Quieres conocer a quienes están detrás? <a href="https://growing.family/acerca-de/" class="text-white" style="text-decoration: underline;">Conócenos</a>' ),
+	's11_boton_1' => array( '11. Enlaces del final', 'Botón 1: texto', 't', '¿Por qué justo de los 4 a los 6 años?' ),
+	's11_boton_1_url' => array( '11. Enlaces del final', 'Botón 1: enlace', 'u', 'https://growing.family/acerca-de/la-edad-extraordinaria/' ),
 );

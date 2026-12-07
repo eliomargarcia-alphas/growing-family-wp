@@ -36,6 +36,6 @@ return array(
 	's7_texto_1' => array( '7. Toda esta ciencia lleva a un solo lugar,…', 'Texto 1', 'p', 'Tu voz, tu presencia, los ratos en que están de verdad juntos. Nada en una pantalla se acerca a eso. Growing Family existe para ayudarte a aprovechar esta ventana mientras está abierta, para que estos años —los más importantes— no se te escapen entre las prisas. No para hacerlo por ti: para hacerte fácil estar.' ),
 	's7_boton_1' => array( '7. Toda esta ciencia lleva a un solo lugar,…', 'Botón 1: texto', 't', 'Unirme a la lista de espera' ),
 	's7_boton_1_url' => array( '7. Toda esta ciencia lleva a un solo lugar,…', 'Botón 1: enlace', 'u', 'https://growing.family/lista-de-espera/#ingresar-lista-espera' ),
-	's8_texto_1' => array( '8. Sección', 'Texto 1', 'p', '¿Quieres ver cómo? <a href="https://growing.family/acerca-de/el-metodo/" class="text-white" style="text-decoration: underline;">Conoce el método</a>' ),
-	's8_texto_2' => array( '8. Sección', 'Texto 2', 'p', '¿Quiénes están detrás? <a href="https://growing.family/acerca-de/" class="text-white" style="text-decoration: underline;">Conócenos</a>' ),
+	's8_texto_1' => array( '8. Enlaces del final', 'Texto 1', 'p', '¿Quieres ver cómo? <a href="https://growing.family/acerca-de/el-metodo/" class="text-white" style="text-decoration: underline;">Conoce el método</a>' ),
+	's8_texto_2' => array( '8. Enlaces del final', 'Texto 2', 'p', '¿Quiénes están detrás? <a href="https://growing.family/acerca-de/" class="text-white" style="text-decoration: underline;">Conócenos</a>' ),
 );

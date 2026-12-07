@@ -45,7 +45,7 @@ return array(
 	's7_texto_1' => array( '7. Lo que quedará de nosotros no serán las…', 'Texto 1', 'p', 'No te vamos a prometer hijas e hijos perfectos ni a decirte que lo tenemos todo resuelto. Lo que sí creemos, con todo, es esto: cuando nuestro camino llegue a su fin —porque llegará—, lo que seguirá guiando a nuestras hijas e hijos no serán nuestras respuestas, sino la forma en que estuvimos ahí. Eso es Growing Family: convertir la intención en momentos que se quedan para siempre.' ),
 	's7_boton_1' => array( '7. Lo que quedará de nosotros no serán las…', 'Botón 1: texto', 't', 'Unirme a la lista de espera' ),
 	's7_boton_1_url' => array( '7. Lo que quedará de nosotros no serán las…', 'Botón 1: enlace', 'u', 'https://growing.family/lista-de-espera/#ingresar-lista-espera' ),
-	's8_texto_1' => array( '8. Sección', 'Texto 1', 'p', '¿Prefieres conocernos un poco más antes? <a href="https://growing.family/acerca-de/el-metodo/" class="text-white" style="text-decoration: underline;">Descubre el método que hay detrás</a>' ),
-	's8_boton_1' => array( '8. Sección', 'Botón 1: texto', 't', 'Por qué los 4 a 6 años lo cambian todo' ),
-	's8_boton_1_url' => array( '8. Sección', 'Botón 1: enlace', 'u', 'https://growing.family/acerca-de/la-edad-extraordinaria//' ),
+	's8_texto_1' => array( '8. Enlaces del final', 'Texto 1', 'p', '¿Prefieres conocernos un poco más antes? <a href="https://growing.family/acerca-de/el-metodo/" class="text-white" style="text-decoration: underline;">Descubre el método que hay detrás</a>' ),
+	's8_boton_1' => array( '8. Enlaces del final', 'Botón 1: texto', 't', 'Por qué los 4 a 6 años lo cambian todo' ),
+	's8_boton_1_url' => array( '8. Enlaces del final', 'Botón 1: enlace', 'u', 'https://growing.family/acerca-de/la-edad-extraordinaria//' ),
 );
