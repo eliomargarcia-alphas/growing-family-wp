@@ -89,6 +89,16 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   La configuración de producción se copió de staging3 con `wp eval-file` (opciones `cmplz_*` + tablas `cmplz_cookiebanners/services/cookies`).
   Backups: `~/backups/staging3-db-antes-cookies-20261130-200138.sql.gz`, `~/backups/db-antes-cookies-20261130-203736.sql.gz`.
 
+## Textos editables de las páginas de plantilla PHP (rama `feature/textos-editables`, staging3 desde 2026-12-07)
+- Portada, El método, Acerca de, La edad extraordinaria, Lista de espera y Contacto y soporte tenían el texto escrito en el PHP.
+  `inc/gwf-page-texts.php` (sistema) + `inc/page-texts/<página>.php` (campos: clave => pestaña, etiqueta, tipo, texto original).
+  Metadatos `gwf_pg_*` editados con ACF (grupo por plantilla, una pestaña por sección, `GWF_PT_TEMPLATES`). Vacío → texto original.
+  En la plantilla: `gwf_pt()`, `gwf_pt_url()`, `gwf_pt_img()` / `gwf_pt_img_url()`, `gwf_pt_accordion()` (WYSIWYG: cada «Encabezado 3» = elemento).
+  Formato en textos: `**negrita**`, `*cursiva*`, saltos de línea y HTML sencillo (b, i, strong, em, br, span, a).
+  Esas páginas usan el editor clásico sin caja de contenido. La búsqueda mira también `gwf_pg_*`.
+  Al pasar una página: comparar el HTML renderizado antes y después (`render-page.php` por SSH) y luego `wp eval 'gwf_pt_fill_all();'` en cada entorno.
+- Hecha: portada (staging3, 74 campos; backup `~/backups/staging3-postmeta-antes-textos-portada-20261207-130313.sql.gz`).
+
 ## Blog (capa 5) — preparado, sin publicar
 - URLs: entradas en `/blog/<slug>/`, categorías en `/blog/tema/<slug>/`, etiquetas en `/blog/etiqueta/<slug>/` (2026-10-22).
 - Categorías = temas del mapa de preguntas (anexo A de la estrategia): 11 de las capas 2 y 3 + "Vivencias de crianza"
