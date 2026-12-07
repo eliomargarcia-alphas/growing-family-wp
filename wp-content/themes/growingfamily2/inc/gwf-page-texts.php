@@ -19,7 +19,12 @@ const GWF_PT_PREFIX = 'gwf_pg_';
 
 /** Plantilla => archivo de campos (inc/page-texts/<archivo>.php) y nombre del grupo en el editor. */
 const GWF_PT_TEMPLATES = array(
-	'page_home-v3.php' => array( 'home', 'Textos de la portada' ),
+	'page_home-v3.php'              => array( 'home', 'Textos de la portada' ),
+	'page_elmetodo.php'             => array( 'elmetodo', 'Textos de El método' ),
+	'page_acerca-new.php'           => array( 'acerca', 'Textos de Acerca de' ),
+	'page_laedadextraordinaria.php' => array( 'laedad', 'Textos de La edad extraordinaria' ),
+	'page_listaespera.php'          => array( 'listaespera', 'Textos de Lista de espera' ),
+	'page_contactonew.php'          => array( 'contacto', 'Textos de Contacto y soporte' ),
 );
 
 /** Campos de una plantilla (se cargan una sola vez). */
@@ -304,4 +309,73 @@ function gwf_pt_fill_all() {
 			printf( "%s (%d): %d campos rellenados\n", $template, $id, gwf_pt_fill( $id ) );
 		}
 	}
+}
+
+/*
+ * Textos del pie de página: Apariencia → Textos del pie (opción gwf_footer_texts). Vacío = texto original.
+ * Los enlaces del pie y los de las páginas legales siguen en footer.php.
+ */
+const GWF_FOOTER_TEXTS = array(
+	'frase'      => array( 'Frase bajo el logo', '¡Tu tiempo hoy guiará su camino!' ),
+	'texto'      => array( 'Texto bajo la frase', 'Acompañamos el crecimiento de tu familia con ciencia y humanidad. Convertimos la intención en momentos que se quedan para siempre.' ),
+	'enlaces'    => array( 'Título de la columna de enlaces', 'Enlaces' ),
+	'copyright'  => array( 'Copyright', 'Copyright © 2026 Growing Family. Todos los derechos reservados.' ),
+	'aviso'      => array( 'Aviso legal (antes de los enlaces a términos y políticas)', 'Growing Family es un ecosistema informativo diseñado para orientar a las familias en la crianza. El contenido de este sitio, la app y sus recursos no sustituye el consejo, diagnóstico o tratamiento de profesionales de la salud o especialistas médicos. El uso de esta plataforma implica la aceptación de nuestros' ),
+);
+
+/** Imprime un texto del pie (mismo formato que los de las páginas). */
+function gwf_footer_text( $key ) {
+	$saved = (array) get_option( 'gwf_footer_texts', array() );
+	$value = isset( $saved[ $key ] ) ? trim( (string) $saved[ $key ] ) : '';
+	if ( '' === $value && isset( GWF_FOOTER_TEXTS[ $key ] ) ) {
+		$value = GWF_FOOTER_TEXTS[ $key ][1];
+	}
+	echo gwf_pt_inline( $value ); // phpcs:ignore WordPress.Security.EscapeOutput -- gwf_pt_inline filtra con wp_kses.
+}
+
+function gwf_footer_texts_menu() {
+	add_theme_page( 'Textos del pie', 'Textos del pie', 'edit_theme_options', 'gwf-pie', 'gwf_footer_texts_page' );
+}
+add_action( 'admin_menu', 'gwf_footer_texts_menu' );
+
+function gwf_footer_texts_register() {
+	register_setting(
+		'gwf_pie',
+		'gwf_footer_texts',
+		array(
+			'type'              => 'array',
+			'sanitize_callback' => function ( $input ) {
+				$out = array();
+				foreach ( array_keys( GWF_FOOTER_TEXTS ) as $key ) {
+					$out[ $key ] = isset( $input[ $key ] ) ? wp_kses( wp_unslash( (string) $input[ $key ] ), gwf_pt_inline_tags() ) : '';
+				}
+				return $out;
+			},
+		)
+	);
+}
+add_action( 'admin_init', 'gwf_footer_texts_register' );
+
+function gwf_footer_texts_page() {
+	$saved = (array) get_option( 'gwf_footer_texts', array() );
+	?>
+	<div class="wrap">
+		<h1>Textos del pie de página</h1>
+		<p>Se ven en todas las páginas. Formato: <code>**negrita**</code> y <code>*cursiva*</code>. Si dejas un campo vacío, se muestra el texto original.
+		Los enlaces del pie (Acerca de, Lista de espera, Contacto) y los de términos y políticas se cambian en el código.</p>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'gwf_pie' ); ?>
+			<table class="form-table" role="presentation">
+				<?php foreach ( GWF_FOOTER_TEXTS as $key => $def ) : ?>
+					<?php $value = isset( $saved[ $key ] ) && '' !== trim( (string) $saved[ $key ] ) ? $saved[ $key ] : $def[1]; ?>
+					<tr>
+						<th scope="row"><label for="gwf-pie-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $def[0] ); ?></label></th>
+						<td><textarea id="gwf-pie-<?php echo esc_attr( $key ); ?>" name="gwf_footer_texts[<?php echo esc_attr( $key ); ?>]" rows="<?php echo strlen( $def[1] ) > 120 ? 5 : 2; ?>" class="large-text"><?php echo esc_textarea( $value ); ?></textarea></td>
+					</tr>
+				<?php endforeach; ?>
+			</table>
+			<?php submit_button( 'Guardar' ); ?>
+		</form>
+	</div>
+	<?php
 }

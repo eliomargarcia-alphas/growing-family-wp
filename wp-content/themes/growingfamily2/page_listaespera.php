@@ -17,12 +17,12 @@ get_header();
 		<div class="decorative-ement-2"></div>
         <div class="container">
             <div class="section-header reveal-item reveal-visible text-center">
-                <h1 class="hero-title">Lo que de verdad los marca no se lo da una pantalla. Se lo das tú, cada noche</h1>
-                <p class="section-subtitle mt-5 mb-3">Estamos abriendo el acceso poco a poco, familia por familia.</p>
-                <p class="section-subtitle">Para familias con hijas e hijos de 4 a 6 años.</p>
-                <p class="section-subtitle"><b>Growing Family es el método que te acompaña para lograrlo: diez minutos cada noche en que el celular se queda en tus manos y tu voz guía la historia.</b> Tu hija o hijo no mira una pantalla en ningún momento: te mira a ti. Lo estamos abriendo con calma, en grupos pequeños, para acompañar bien a cada familia. Deja tu correo y súmate a la lista.</p>
+                <h1 class="hero-title"><?php gwf_pt( 's1_titulo_1' ); ?></h1>
+                <p class="section-subtitle mt-5 mb-3"><?php gwf_pt( 's1_texto_1' ); ?></p>
+                <p class="section-subtitle"><?php gwf_pt( 's1_texto_2' ); ?></p>
+                <p class="section-subtitle"><?php gwf_pt( 's1_texto_3' ); ?></p>
                 <div class="hero-actions reveal-item reveal-visible">
-                    <a href="#ingresar-lista-espera" class="btn btn-accent">Unirse es gratis y sin compromiso.</a>
+                    <a href="<?php gwf_pt_url( 's1_boton_1_url' ); ?>" class="btn btn-accent"><?php gwf_pt( 's1_boton_1' ); ?></a>
                 </div>
             </div>
         </div>
@@ -31,27 +31,27 @@ get_header();
 	<section class="section-benefits gradient-light-bg">
         <div class="container">
             <div class="section-header reveal-item reveal-visible text-center">
-                <h2 class="section-title mb-5">Diseñado por madres y padres, docentes y especialistas en primera infancia, con base en la ciencia del desarrollo temprano</h2>
+                <h2 class="section-title mb-5"><?php gwf_pt( 's2_titulo_1' ); ?></h2>
             </div>
 
             <div class="grid-2 gap-xl">
                 <div class="benefit-card reveal-item reveal-visible">
                     <div class="card-header-icon">
                         <div class="benefit-icon-box">
-                            <img src="https://growing.family/wp-content/uploads/2026/09/icono-question.svg" alt="Icono pregunta" loading="lazy" decoding="async">
+                            <?php gwf_pt_img( 's2_imagen_1', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                         </div>
-                        <h3 class="benefit-card-title">¿Por qué una lista de espera?</h3>
+                        <h3 class="benefit-card-title"><?php gwf_pt( 's2_sub_1' ); ?></h3>
                     </div>
-                    <p class="benefit-card-text">Porque no queremos ser una app más que se descarga y se olvida. Abrimos el acceso en grupos pequeños para acompañar bien a cada familia, una a una. Preferimos crecer despacio y hacerlo bien —contigo dentro— que abrir las puertas de golpe.</p>
+                    <p class="benefit-card-text"><?php gwf_pt( 's2_texto_1' ); ?></p>
                 </div>
                 <div class="benefit-card reveal-item reveal-visible">
                     <div class="card-header-icon">
                         <div class="benefit-icon-box">
-                            <img src="https://growing.family/wp-content/uploads/2026/09/icono-tiempo.svg" alt="Icono tiempo" loading="lazy" decoding="async">
+                            <?php gwf_pt_img( 's2_imagen_2', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                         </div>
-                        <h3 class="benefit-card-title">Esto te pide algo. Y por eso funciona.</h3>
+                        <h3 class="benefit-card-title"><?php gwf_pt( 's2_sub_2' ); ?></h3>
                     </div>
-                    <p class="benefit-card-text">Growing Family no cría por ti ni pone a tu hija o hijo frente a una pantalla para llenar el hueco. Hace lo contrario: te pone a ti en el centro. Por eso es para la madre o el padre que quiere estar de verdad —aunque el día pese— y solo le falta el cómo. Si eres de esos, este es tu sitio.</p>
+                    <p class="benefit-card-text"><?php gwf_pt( 's2_texto_2' ); ?></p>
                 </div>
             </div>
         </div>
@@ -62,11 +62,11 @@ get_header();
         <div class="decorative-ement-2"></div>
         <div class="container">
             <div class="section-header reveal-item reveal-visible text-center">
-                <h2 class="section-title w-800-m-auto">¿Qué pasa cuando te sumas?</h2>
-                <p class="section-desc">Entras entre las primeras familias, con acceso prioritario en cuanto se abra tu grupo.</p>
-                <p class="section-desc">Tu voz cuenta desde el principio: escuchamos de cerca a las familias que entran primero.</p>
-                <p class="section-desc">Cuando abramos tu acceso, tendrás un periodo de prueba gratis para vivirlo entero, sin compromiso.</p>
-                <p class="section-desc mb-5">Te escribiremos a tu correo en cuanto se abra tu grupo. <b>No mandamos ruido: solo lo justo para acompañarte.</b></p>
+                <h2 class="section-title w-800-m-auto"><?php gwf_pt( 's3_titulo_1' ); ?></h2>
+                <p class="section-desc"><?php gwf_pt( 's3_texto_1' ); ?></p>
+                <p class="section-desc"><?php gwf_pt( 's3_texto_2' ); ?></p>
+                <p class="section-desc"><?php gwf_pt( 's3_texto_3' ); ?></p>
+                <p class="section-desc mb-5"><?php gwf_pt( 's3_texto_4' ); ?></p>
             </div>
             <div class="reveal-item reveal-visible">
                 <div id="mc_embed_shell">
@@ -92,7 +92,7 @@ get_header();
                     </div>
                 </div>
                 <div class="reveal-item reveal-visible text-center mt-5">
-                    <p class="section-desc">Sin compromiso, y puedes salir cuando quieras.</p>
+                    <p class="section-desc"><?php gwf_pt( 's3_texto_5' ); ?></p>
                 </div>
             </div>
         </div>
@@ -102,8 +102,8 @@ get_header();
             <div class="cta-bg-mobile"></div>
             <div class="container cta-container py-md-5">
                 <div class="cta-content reveal-item">
-                    <h2 class="section-title pt-md-5">Growing Family acompaña la crianza y el vínculo con tu hija o hijo</h2>
-                    <p class="section-desc">Su contenido tiene fines de acompañamiento y no reemplaza el consejo médico o psicológico profesional.</p>
+                    <h2 class="section-title pt-md-5"><?php gwf_pt( 's4_titulo_1' ); ?></h2>
+                    <p class="section-desc"><?php gwf_pt( 's4_texto_1' ); ?></p>
                 </div>
             </div>
     </section>
