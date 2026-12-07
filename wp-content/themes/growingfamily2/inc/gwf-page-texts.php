@@ -74,8 +74,8 @@ function gwf_pt_inline_tags() {
 		'em'     => $attrs,
 		'u'      => $attrs,
 		'br'     => array(),
-		'span'   => $attrs,
-		'a'      => array( 'href' => true, 'target' => true, 'rel' => true, 'class' => true ),
+		'span'   => array( 'class' => true, 'style' => true ),
+		'a'      => array( 'href' => true, 'target' => true, 'rel' => true, 'class' => true, 'style' => true ),
 	);
 }
 
