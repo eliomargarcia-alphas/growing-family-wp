@@ -89,7 +89,7 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   La configuración de producción se copió de staging3 con `wp eval-file` (opciones `cmplz_*` + tablas `cmplz_cookiebanners/services/cookies`).
   Backups: `~/backups/staging3-db-antes-cookies-20261130-200138.sql.gz`, `~/backups/db-antes-cookies-20261130-203736.sql.gz`.
 
-## Textos editables de las páginas de plantilla PHP (rama `feature/textos-editables`, staging3 desde 2026-12-07)
+## Textos editables de las páginas de plantilla PHP (staging3 desde 2026-12-07, producción desde 2026-12-09)
 - Portada, El método, Acerca de, La edad extraordinaria, Lista de espera y Contacto y soporte tenían el texto escrito en el PHP.
   `inc/gwf-page-texts.php` (sistema) + `inc/page-texts/<página>.php` (campos: clave => pestaña, etiqueta, tipo, texto original).
   Metadatos `gwf_pg_*` editados con ACF (grupo por plantilla, una pestaña por sección, `GWF_PT_TEMPLATES`). Vacío → texto original.
@@ -103,7 +103,8 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   Backups: `~/backups/staging3-postmeta-antes-textos-portada-20261207-130313.sql.gz` y `…-textos-paginas-20261207-131347.sql.gz`.
 - Pie: Apariencia → Textos del pie (opción `gwf_footer_texts`, `gwf_footer_text()`): frase, texto, título de enlaces, copyright y aviso legal.
   Los enlaces del pie siguen en `footer.php`.
-- Producción: pendiente (desplegar y `wp eval 'gwf_pt_fill_all();'` con backup de postmeta antes).
+- Producción (2026-12-09): desplegado (85c656a) y campos rellenados con `gwf_pt_fill_all()` (234 campos en las 6 páginas); comprobado igual
+  que antes. Backup `~/backups/db-antes-textos-editables-20261209-142935.sql.gz` (postmeta + options).
 
 ## Blog (capa 5) — preparado, sin publicar
 - URLs: entradas en `/blog/<slug>/`, categorías en `/blog/tema/<slug>/`, etiquetas en `/blog/etiqueta/<slug>/` (2026-10-22).
