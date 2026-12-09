@@ -82,12 +82,17 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   Consent Mode v2 (de pago en Complianz) lo hace nuestro snippet de header.php: `gtag('consent','default', denied)` + escucha
   `cmplz_fire_categories` (statistics → analytics_storage, marketing → ad_*). El `<script>` lleva `data-category="functional"` para que el
   bloqueador de Complianz no lo toque. Sin Complianz activo el snippet queda como antes.
-  Complianz no tiene es_CO: `gwf_complianz_es_fallback()` carga su es_ES (`wp language plugin install complianz-gdpr es_ES` en cada entorno).
+  Complianz en es_ES siempre (2026-12-09): su es_CO apareció después, incompleta, de «usted» y con erratas; `gwf_complianz_es_file()`
+  (filtros `load_translation_file` y `load_textdomain_mofile`) la cambia por la es_ES (`wp language plugin install complianz-gdpr es_ES` en cada entorno).
+  Si el aviso vuelve al texto por defecto («Gestionar consentimiento»), restaurar la fila de `cmplz_cookiebanners` desde staging3 (pasó en producción entre el 30-11 y el 09-12, causa no aclarada).
   Página «Política de cookies» (`/politica-de-cookies/`, ID 2399 staging3 / 2356 producción, bloque `complianz/document`, plantilla legal),
   en «Legal» de los menús 54 y 55 y en el pie (`footer.php`, solo si la página existe). En esa página, sin Easy TOC y la finalidad en español
   (filtros en functions.php). Estilos del aviso: variables `--cmplz_*` al final de `style.css`. Textos del aviso: Complianz → Consent Banner → Texts.
   La configuración de producción se copió de staging3 con `wp eval-file` (opciones `cmplz_*` + tablas `cmplz_cookiebanners/services/cookies`).
   Backups: `~/backups/staging3-db-antes-cookies-20261130-200138.sql.gz`, `~/backups/db-antes-cookies-20261130-203736.sql.gz`.
+- Revisión legal de Paola (2026-12-09): URL de la política de privacidad corregida a `/politica-de-privacidad/` (la antigua `/poltica-de-privacidad/`
+  redirige con 301 en el bloque «GWF redirecciones» del `.htaccess` de los dos entornos); notas de borrador quitadas de Privacidad y Términos.
+  Backups: `~/backups/db-antes-legal-paola-20261209-193211.sql.gz`, `~/backups/staging3-db-antes-legal-paola-20261209-193211.sql.gz` y los `.htaccess`.
 
 ## Textos editables de las páginas de plantilla PHP (staging3 desde 2026-12-07, producción desde 2026-12-09)
 - Portada, El método, Acerca de, La edad extraordinaria, Lista de espera y Contacto y soporte tenían el texto escrito en el PHP.
