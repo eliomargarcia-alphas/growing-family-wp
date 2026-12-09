@@ -59,7 +59,7 @@ return array(
 <p>En cada correo que te enviamos hay un enlace para darte de baja, al final. Un toque y listo. Solo seguirás recibiendo los avisos esenciales de tu cuenta —como los relacionados con tu cobro o tu acceso—, porque son parte del servicio.</p>
 <h3>¿La app tiene publicidad o compras dentro para mi hija o hijo?</h3>
 <p>No. Growing Family no tiene publicidad ni le vende nada dentro de la app a tu hija o hijo. La única relación comercial es tu suscripción, que gestionas tú como adulto. El espacio de tu hija o hijo está libre de anuncios y de botones de compra.</p>' ),
-	's2_texto_4' => array( '2. Puede que tu respuesta ya esté aquí', 'Texto 4', 'p', 'Ver también: <a href="https://growing.family/poltica-de-privacidad/" class="color-barium fw-semibold" target="_blank">Política de Privacidad</a>' ),
+	's2_texto_4' => array( '2. Puede que tu respuesta ya esté aquí', 'Texto 4', 'p', 'Ver también: <a href="https://growing.family/politica-de-privacidad/" class="color-barium fw-semibold" target="_blank">Política de Privacidad</a>' ),
 	's3_titulo_1' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Título', 't', '¿No encontraste lo que buscabas? Escríbenos' ),
 	's3_texto_1' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 1', 'p', 'Cuéntanos qué pasa y te ayudamos. Con estos datos nos llega todo lo necesario para resolverlo rápido:' ),
 	's3_imagen_1' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Imagen 1', 'i', array( 'src' => 'https://growing.family/wp-content/uploads/2026/09/icono-atencion.svg', 'alt' => 'Icono atencion' ) ),

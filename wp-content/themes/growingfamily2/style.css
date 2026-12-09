@@ -3934,3 +3934,5 @@ html.gwf-menu-open body { overflow: hidden; }
 	position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
 	clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+/* Correo de la política de cookies: Complianz mete un dominio falso en un <span> antispam; ocultarlo aunque no cargue su CSS */
+.cmplz-obfuscate span { display: none; }

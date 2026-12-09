@@ -146,7 +146,7 @@ while ( have_posts() ) :
 									<label class="gwf-a-check"><input type="checkbox" name="compromiso" value="1"> <?php echo esc_html( GWF_ACT_COMMITMENT_TXT ); ?></label>
 									<span class="gwf-a-hp" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></span>
 									<button type="submit" class="gwf-g-button">Enviarme el imprimible</button>
-									<p class="gwf-a-privacy">Usamos tu correo para enviarte el imprimible y avisarte de novedades de Growing Family. Puedes darte de baja cuando quieras. <a href="<?php echo esc_url( home_url( '/poltica-de-privacidad/' ) ); ?>">Política de privacidad</a>.</p>
+									<p class="gwf-a-privacy">Usamos tu correo para enviarte el imprimible y avisarte de novedades de Growing Family. Puedes darte de baja cuando quieras. <a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>">Política de privacidad</a>.</p>
 								</form>
 							<?php endif; ?>
 						</div>

@@ -57,9 +57,21 @@ function gwf_page_uses_ulike() {
 }
 
 /**
- * Aviso de cookies (Complianz): el plugin no tiene traducción al español de Colombia (es_CO, el idioma del sitio) y saldría
- * en inglés. Si falta la de es_CO, carga la de España (es_ES), instalada con `wp language plugin install complianz-gdpr es_ES`.
+ * Aviso de cookies (Complianz) en español de España. La traducción es_CO de Complianz (el idioma del sitio) está incompleta,
+ * trata de «usted» y tiene erratas; la es_ES está completa y de tú. Siempre que el sitio esté en es_CO se carga la es_ES
+ * (instalada con `wp language plugin install complianz-gdpr es_ES`), exista o no la es_CO.
  */
+function gwf_complianz_es_file( $file, $domain ) {
+	if ( 'complianz-gdpr' !== $domain || ! is_string( $file ) || false === strpos( $file, 'complianz-gdpr-es_CO' ) ) {
+		return $file;
+	}
+	$es = str_replace( 'complianz-gdpr-es_CO', 'complianz-gdpr-es_ES', $file );
+	return file_exists( $es ) ? $es : $file;
+}
+add_filter( 'load_translation_file', 'gwf_complianz_es_file', 10, 2 ); // WordPress 6.5+ (.l10n.php y .mo).
+add_filter( 'load_textdomain_mofile', 'gwf_complianz_es_file', 10, 2 );
+
+/** Si no hay es_CO, el textdomain no se cargaría solo: se carga la es_ES. */
 function gwf_complianz_es_fallback() {
 	if ( 'es_CO' !== determine_locale() ) {
 		return;
@@ -88,8 +100,8 @@ add_filter(
 		}
 		// Complianz guarda la finalidad en inglés y solo la traduce con WPML o Polylang.
 		return str_replace(
-			array( '<p>Statistics</p>', '>Statistics<', '>Functional<', '>Marketing<', '>Preferences<' ),
-			array( '<p>Estadísticas</p>', '>Estadísticas<', '>Funcionales<', '>Marketing<', '>Preferencias<' ),
+			array( 'Statistics and optimization', '<p>Statistics</p>', '>Statistics<', '>Functional<', '>Marketing<', '>Preferences<' ),
+			array( 'estadísticas y optimización', '<p>Estadísticas</p>', '>Estadísticas<', '>Funcionales<', '>Marketing<', '>Preferencias<' ),
 			$content
 		);
 	},
