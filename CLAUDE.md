@@ -93,6 +93,18 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
 - Revisión legal de Paola (2026-12-09): URL de la política de privacidad corregida a `/politica-de-privacidad/` (la antigua `/poltica-de-privacidad/`
   redirige con 301 en el bloque «GWF redirecciones» del `.htaccess` de los dos entornos); notas de borrador quitadas de Privacidad y Términos.
   Backups: `~/backups/db-antes-legal-paola-20261209-193211.sql.gz`, `~/backups/staging3-db-antes-legal-paola-20261209-193211.sql.gz` y los `.htaccess`.
+  2.ª tanda (2026-12-10, staging3 y producción; script `legal2.php` idempotente): Política de cookies con texto propio (Paola) en vez del documento
+  de Complianz (`cookie-statement = custom` + `cmplz_cookie-statement_custom_page`); pie con descargo corto (campo «aviso») y línea de empresa
+  (campo nuevo «empresa» de Textos del pie) + soporte/reclamos + «Configurar cookies» (`.gwf-cookie-settings` reabre el aviso con
+  `cmplz_set_banner_status('show')`); Términos 11.1 (obligación de medios) + nota sobre referencias científicas; Privacidad: interés superior
+  del menor y alcance «de habla hispana»; portada (datos del menor = fecha de nacimiento, como Soporte y Privacidad) y nota `.gwf-sci-note`
+  tras las menciones a Harvard/Heckman (portada, Acerca de, La edad extraordinaria); Soporte: reembolsos sin perjuicio del retracto.
+  Lista de espera (`page_listaespera.php`, formulario incrustado de Mailchimp): casilla obligatoria de privacidad comprobada en JS (sin name).
+  La casilla opcional de novedades está pendiente (necesita grupo o etiqueta en Mailchimp). Los filtros `gwf_waitlist_*` de functions.php
+  son para el formulario 673 de Mailchimp for WP, que hoy no se usa en ninguna página.
+  Pendiente de confirmar con el equipo de la app antes de publicar (textos de Paola guardados en la conversación): aviso antes de cobrar,
+  preaviso de cambios, cobro por el portal web, cuentas con dos adultos y plazos ARCO de 10/30 días hábiles. Correo privacidad@ aún no existe:
+  los textos usan support@. Backup: `~/backups/db-antes-legal-paola-2-20261210-201304.sql.gz`.
 
 ## Textos editables de las páginas de plantilla PHP (staging3 desde 2026-12-07, producción desde 2026-12-09)
 - Portada, El método, Acerca de, La edad extraordinaria, Lista de espera y Contacto y soporte tenían el texto escrito en el PHP.
