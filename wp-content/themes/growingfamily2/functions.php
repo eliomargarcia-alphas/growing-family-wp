@@ -83,6 +83,44 @@ function gwf_complianz_es_fallback() {
 }
 add_action( 'init', 'gwf_complianz_es_fallback', 1 );
 
+/**
+ * Lista de espera (formulario 673 de Mailchimp for WP), revisión legal de 2026-12-09: dos casillas sin marcar.
+ * «_gwf_privacidad» (obligatoria) acepta la Política de privacidad; «_gwf_novedades» (opcional) autoriza correos de novedades:
+ * quien la marca llega a Mailchimp con la etiqueta «acepta-novedades» (solo a esa etiqueta se envían boletines).
+ * Los campos con «_» delante no se mandan a Mailchimp como campos de la audiencia.
+ */
+function gwf_waitlist_privacy_required( $errors, $form ) {
+	if ( 673 === (int) $form->ID && empty( $form->raw_data['_gwf_privacidad'] ) ) {
+		$errors[] = 'required_field_missing';
+	}
+	return $errors;
+}
+add_filter( 'mc4wp_form_errors', 'gwf_waitlist_privacy_required', 10, 2 );
+
+function gwf_waitlist_newsletter_tag( $subscriber ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- formulario público de Mailchimp for WP (lleva su propia protección).
+	if ( ! empty( $_POST['_gwf_novedades'] ) && isset( $_POST['_mc4wp_form_id'] ) && 673 === (int) $_POST['_mc4wp_form_id'] ) {
+		$subscriber->tags[] = 'acepta-novedades';
+	}
+	return $subscriber;
+}
+add_filter( 'mc4wp_form_subscriber_data', 'gwf_waitlist_newsletter_tag' );
+
+/** «Configurar cookies» (pie y política de cookies): vuelve a abrir el aviso de Complianz; sin Complianz, lleva a la política. */
+function gwf_cookie_settings_link_script() {
+	?>
+	<script>
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('.gwf-cookie-settings');
+		if (!a || typeof window.cmplz_set_banner_status !== 'function') return;
+		e.preventDefault();
+		window.cmplz_set_banner_status('show');
+	});
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'gwf_cookie_settings_link_script', 99 );
+
 /** Página «Política de cookies» (la genera Complianz): sin el índice de Easy TOC y con la finalidad de las cookies en español. */
 function gwf_is_cookie_policy() {
 	return is_page( 'politica-de-cookies' );

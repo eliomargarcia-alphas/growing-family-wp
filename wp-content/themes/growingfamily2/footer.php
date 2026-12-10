@@ -40,6 +40,9 @@
 			            <p class="medical-disclaimer">
 			                <?php gwf_footer_text( 'aviso' ); ?> <a href="<?php echo esc_url( home_url( '/terminos-y-condiciones/' ) ); ?>">Términos y condiciones</a>, <a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>">Política de privacidad</a><?php if ( get_page_by_path( 'politica-de-cookies' ) ) : // La crea Complianz (aviso de cookies). ?> y <a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>">Política de cookies</a><?php endif; ?>.
 			            </p>
+			            <p class="footer-company">
+			                <?php gwf_footer_text( 'empresa' ); ?> · Atención, soporte y reclamos: <a href="<?php echo esc_url( home_url( '/contacto-y-soporte/' ) ); ?>">Contacto y soporte</a> · <a href="mailto:support@growing.family">support@growing.family</a> · <a href="<?php echo esc_url( home_url( '/politica-de-cookies/' ) ); ?>" class="gwf-cookie-settings">Configurar cookies</a>
+			            </p>
 			        </div>
 			    </footer>
 				

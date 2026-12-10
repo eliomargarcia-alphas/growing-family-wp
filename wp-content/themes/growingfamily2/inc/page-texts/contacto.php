@@ -19,7 +19,7 @@ return array(
 <h3>Si cancelo, ¿pierdo el acceso de inmediato?</h3>
 <p>No. Conservas el acceso hasta el final del período que ya pagaste, y no se te vuelve a cobrar.</p>
 <h3>¿Me devuelven el dinero si cancelo?</h3>
-<p>El período de prueba existe justo para eso: probar el método entero, sin costo, antes de pagar nada. Por eso no manejamos reembolsos —la prueba es tu garantía sin riesgo—. Puedes cancelar cuando quieras y conservas el acceso hasta el fin del período pagado.</p>
+<p>El período de prueba existe para que conozcas el método sin costo antes de pagar. Por regla general, una vez iniciado un período pago no realizamos reembolsos proporcionales y conservas el acceso hasta el final del ciclo facturado. No obstante, respetamos plenamente el derecho de retracto, arrepentimiento, reversión de pago y garantías legales vigentes en tu país (por ejemplo, si solicitas la cancelación dentro del plazo legal de retracto aplicable tras tu compra o ante un cobro indebido). Escríbenos a support@growing.family y lo gestionamos.</p>
 <h3>¿Qué formas de pago aceptan?</h3>
 <p>Aceptamos tarjetas de crédito y débito. Puedes ver el precio y los planes en la sección Cómo empezar del portal.</p>
 <h3>¿Puedo cambiar de plan mensual a anual, o al revés?</h3>

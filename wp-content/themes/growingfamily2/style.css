@@ -3936,3 +3936,8 @@ html.gwf-menu-open body { overflow: hidden; }
 }
 /* Correo de la política de cookies: Complianz mete un dominio falso en un <span> antispam; ocultarlo aunque no cargue su CSS */
 .cmplz-obfuscate span { display: none; }
+
+/* Revisión legal (2026-12-09): línea de la empresa en el pie y nota sobre las referencias científicas */
+.footer-bottom .footer-company { font-size: 0.8125rem; opacity: 0.85; margin-top: 0.5rem; }
+.footer-bottom .footer-company a { color: inherit; text-decoration: underline; }
+.gwf-sci-note { display: block; margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; opacity: 0.8; font-style: italic; }

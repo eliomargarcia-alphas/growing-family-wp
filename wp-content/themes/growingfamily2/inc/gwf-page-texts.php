@@ -320,7 +320,8 @@ const GWF_FOOTER_TEXTS = array(
 	'texto'      => array( 'Texto bajo la frase', 'Acompañamos el crecimiento de tu familia con ciencia y humanidad. Convertimos la intención en momentos que se quedan para siempre.' ),
 	'enlaces'    => array( 'Título de la columna de enlaces', 'Enlaces' ),
 	'copyright'  => array( 'Copyright', 'Copyright © 2026 Growing Family. Todos los derechos reservados.' ),
-	'aviso'      => array( 'Aviso legal (antes de los enlaces a términos y políticas)', 'Growing Family es un ecosistema informativo diseñado para orientar a las familias en la crianza. El contenido de este sitio, la app y sus recursos no sustituye el consejo, diagnóstico o tratamiento de profesionales de la salud o especialistas médicos. El uso de esta plataforma implica la aceptación de nuestros' ),
+	'aviso'      => array( 'Aviso legal (antes de los enlaces a términos y políticas)', 'Growing Family es una plataforma de acompañamiento familiar. Su contenido tiene fines educativos y orientativos, no constituye una obligación de resultados y no sustituye la atención ni el consejo médico, psicológico, psicopedagógico ni terapéutico profesional. Consulta nuestros' ),
+	'empresa'    => array( 'Empresa que opera el sitio (antes del canal de soporte y reclamos)', 'Operado por Human Rise Education LLC · 16025 NW 47th Ave, Opa Locka, FL 33054, EE. UU.' ),
 );
 
 /** Imprime un texto del pie (mismo formato que los de las páginas). */
