@@ -3941,3 +3941,5 @@ html.gwf-menu-open body { overflow: hidden; }
 .footer-bottom .footer-company { font-size: 0.8125rem; opacity: 0.85; margin-top: 0.5rem; }
 .footer-bottom .footer-company a { color: inherit; text-decoration: underline; }
 .gwf-sci-note { display: block; margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; opacity: 0.8; font-style: italic; }
+.gwf-consent label a { text-decoration: underline; }
+.gwf-consent-error { color: #b42318; font-size: 0.875rem; margin: 0.25rem 0 0; }

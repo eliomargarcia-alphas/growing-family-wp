@@ -83,12 +83,36 @@ get_header();
                                         <label for="mce-group[351873]-351873-0">Estoy dispuesta o dispuesto a poner yo esos diez minutos, casi cada noche.</label>
                                     </p>
                                 </div>
+                                <div class="mc-field-group input-group gwf-consent">
+                                    <p class="checkbox">
+                                        <input type="checkbox" id="gwf-privacidad" required>
+                                        <label for="gwf-privacidad">He leído y acepto la <a href="<?php echo esc_url( home_url( '/politica-de-privacidad/' ) ); ?>" target="_blank" rel="noopener">Política de privacidad</a> para gestionar mi inscripción en la lista de espera. (Obligatoria)</label>
+                                    </p>
+                                    <p class="gwf-consent-error" role="alert" hidden>Para unirte, marca que aceptas la Política de privacidad.</p>
+                                </div>
                             <div id="mce-responses" class="clear">
                                 <div class="response" id="mce-error-response" style="display: none;"></div>
                                 <div class="response" id="mce-success-response" style="display: none;"></div>
                             </div><div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_ad1924b2d84ff3c8dd65ce9fe_13fb45b1fa" tabindex="-1" value=""></div><div class="clear"><input type="submit" name="subscribe" id="mc-embedded-subscribe" class="btn btn-accent w-100" value="Súmate a la lista"></div>
                         </div>
                     </form>
+                    <script>
+                    // Revisión legal (2026-12-09): la casilla de privacidad es obligatoria. El formulario lleva novalidate (Mailchimp),
+                    // así que se comprueba aquí. La casilla no tiene name: no se envía a Mailchimp.
+                    (function () {
+                        var form = document.getElementById('mc-embedded-subscribe-form');
+                        var box = document.getElementById('gwf-privacidad');
+                        var err = form && form.querySelector('.gwf-consent-error');
+                        if (!form || !box) return;
+                        form.addEventListener('submit', function (e) {
+                            if (box.checked) { if (err) err.hidden = true; return; }
+                            e.preventDefault();
+                            if (err) err.hidden = false;
+                            box.focus();
+                        });
+                        box.addEventListener('change', function () { if (box.checked && err) err.hidden = true; });
+                    })();
+                    </script>
                     </div>
                 </div>
                 <div class="reveal-item reveal-visible text-center mt-5">
