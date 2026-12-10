@@ -127,7 +127,7 @@ return array(
 		. '<li><b>Lo socioemocional es el motor.</b> La economía del desarrollo, con el Nobel James Heckman, lo respalda: predice una adultez capaz y realizada mejor que cualquier coeficiente intelectual.</li>' . "\n"
 		. '<li><b>Lo que más pesa en una vida plena son los vínculos.</b> El estudio sobre la felicidad más largo de Harvard —más de 85 años siguiendo vidas enteras— halló que no son el dinero ni los logros los que predicen una vida feliz y sana, sino las relaciones cercanas. Y ese vínculo empieza aquí, contigo.</li>' . "\n"
 		. '</ul>' . "\n"
-		. '<p class="gwf-sci-note">Los estudios citados son literatura académica pública de referencia; su mención es informativa y no implica patrocinio ni aval institucional a Growing Family.</p>',
+		. '<p class="gwf-sci-note px-4">Los estudios citados son literatura académica pública de referencia; su mención es informativa y no implica patrocinio ni aval institucional a Growing Family.</p>',
 	),
 	'metodo_nota'       => array( $t_met, 'Recuadro', 'p', '**La verdad que casi nadie te dice:** a pesar de todos nuestros años de investigación, del método y de toda la ciencia detrás, todo esto solo cobra sentido y se activa gracias a ti. Y el hecho de que estés aquí ya demuestra que tienes la iniciativa y la fuerza para darle el mejor regalo a tu hija o hijo: tu esfuerzo, tu tiempo y ese momento que le hace sentir especial.' ),
 	'metodo_imagen'     => array( $t_met, 'Imagen', 'i', array( 'src' => $up . '2026/09/imagen-screens-opt.webp?v=2', 'alt' => 'Screens de app', 'width' => 588, 'height' => 581 ) ),
