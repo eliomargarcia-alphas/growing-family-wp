@@ -3942,3 +3942,6 @@ html.gwf-menu-open body { overflow: hidden; }
 .gwf-sci-note { display: block; margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; opacity: 0.8; font-style: italic; }
 .gwf-consent label a { text-decoration: underline; }
 .gwf-consent-error { color: #b42318; font-size: 0.875rem; margin: 0.25rem 0 0; }
+/* Campo trampa del formulario de contacto: fuera de la vista (no display:none, que algunos robots detectan) */
+.gwf-hp { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.wpcf7 .wpcf7-turnstile { margin: 0.5rem 0 1rem; }

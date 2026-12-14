@@ -106,6 +106,27 @@ function gwf_waitlist_newsletter_tag( $subscriber ) {
 }
 add_filter( 'mc4wp_form_subscriber_data', 'gwf_waitlist_newsletter_tag' );
 
+/**
+ * Formulario de contacto (Contact Form 7) contra spam, 2026-12-14: campo trampa (honeypot) propio, sin plugin.
+ * El campo «gwf_web» está oculto a la vista y a los lectores de pantalla; un humano no lo rellena, un robot suele rellenarlo.
+ * Si llega con valor, CF7 trata el envío como spam (no se envía el correo). Se suma a Cloudflare Turnstile (módulo de CF7).
+ */
+function gwf_cf7_honeypot_field( $content ) {
+	$field = '<span class="gwf-hp" aria-hidden="true"><label>Deja este campo vacío <input type="text" name="gwf_web" value="" tabindex="-1" autocomplete="off"></label></span>';
+	return $content . $field;
+}
+add_filter( 'wpcf7_form_elements', 'gwf_cf7_honeypot_field', 20 );
+
+function gwf_cf7_honeypot_check( $spam, $submission ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- CF7 ya valida el envío.
+	if ( ! $spam && ! empty( $_POST['gwf_web'] ) ) {
+		$submission->add_spam_log( array( 'agent' => 'gwf-honeypot', 'reason' => 'Campo trampa rellenado.' ) );
+		return true;
+	}
+	return $spam;
+}
+add_filter( 'wpcf7_spam', 'gwf_cf7_honeypot_check', 8, 2 );
+
 /** «Configurar cookies» (pie y política de cookies): vuelve a abrir el aviso de Complianz; sin Complianz, lleva a la política. */
 function gwf_cookie_settings_link_script() {
 	?>
@@ -184,6 +205,11 @@ function gwf_trim_plugin_assets() {
 			wp_dequeue_script( 'contact-form-7' );
 			wp_dequeue_script( 'swv' );
 		}
+	}
+
+	// Cloudflare Turnstile (Contact Form 7 lo encola en todas las páginas): solo donde está el formulario.
+	if ( ! is_page( 'contacto-y-soporte' ) ) {
+		wp_dequeue_script( 'cloudflare-turnstile' );
 	}
 
 	// Ajax Search Lite: el sitio no muestra ningún buscador en el frontend
