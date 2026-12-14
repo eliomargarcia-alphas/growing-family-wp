@@ -67,6 +67,10 @@ Varias sesiones de Claude trabajan en paralelo sobre este repositorio, staging3 
   Spam en el formulario de contacto (CF7 2060, 2026-12-14): campo trampa propio `gwf_web` (`gwf_cf7_honeypot_field/_check`, oculto con `.gwf-hp`;
   probado en producción: devuelve «spam» sin enviar correo) + Cloudflare Turnstile del módulo de CF7 (etiqueta `[turnstile]` antes del botón en el
   formulario de los dos entornos; claves en Contacto → Integración, las pega el usuario). El script de Turnstile solo se carga en Contacto y soporte.
+- Mailchimp, audiencia de la lista de espera «Growing Family» (`13fb45b1fa`), 2026-12-14: `notify_on_subscribe` = support@growing.family
+  (aviso por cada alta) y `double_optin` = true (antes vacío y false; cambiado con la API de Mailchimp for WP). El formulario de
+  /lista-de-espera/ es el incrustado de Mailchimp y usa estos ajustes de la audiencia. MCP de Mailchimp añadido para la carpeta GWF
+  (`claude mcp add --transport http mailchimp https://mcp.mailchimp.com/mcp`, ámbito local).
 
 - Analítica: solo Google Analytics (gtag G-VDD509FKDM escrito en header.php). Jetpack Stats y Cloudflare
   Web Analytics están desactivados a propósito. Site Kit tiene Analytics conectado (informes en el escritorio) pero con
