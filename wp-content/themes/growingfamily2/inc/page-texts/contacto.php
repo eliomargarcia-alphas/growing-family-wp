@@ -15,11 +15,11 @@ return array(
 	's2_texto_1' => array( '2. Puede que tu respuesta ya esté aquí', 'Texto 1', 'p', 'Estas son las dudas más frecuentes de las familias que ya están dentro. Toca la que necesites.' ),
 	's2_titulo_2' => array( '2. Puede que tu respuesta ya esté aquí', 'Título 2', 't', '— Prueba, pago y suscripción —' ),
 	's2_lista_1' => array( '2. Puede que tu respuesta ya esté aquí', 'Lista desplegable 1 (cada «Encabezado 3» es un elemento)', 'r', '<h3>¿Cómo cancelo mi suscripción?</h3>
-<p>Desde el portal, en la sección de tu cuenta, con un par de toques —sin llamadas ni trámites—. Como el cobro no pasa por las tiendas de apps, no tienes que ir a Google Play ni a la App Store: lo gestionas todo en un solo lugar. Si prefieres, escríbenos a support@growing.family y lo hacemos por ti.</p>
+<p>Desde el portal, en la sección de tu cuenta, con un par de toques —sin llamadas ni trámites—. Como el cobro no pasa por las tiendas de apps, no tienes que ir a Google Play ni a la App Store: lo gestionas todo en un solo lugar. Si prefieres, escríbenos desde el <a href="#formulario">formulario de esta página</a> y lo hacemos por ti.</p>
 <h3>Si cancelo, ¿pierdo el acceso de inmediato?</h3>
 <p>No. Conservas el acceso hasta el final del período que ya pagaste, y no se te vuelve a cobrar.</p>
 <h3>¿Me devuelven el dinero si cancelo?</h3>
-<p>El período de prueba existe para que conozcas el método sin costo antes de pagar. Por regla general, una vez iniciado un período pago no realizamos reembolsos proporcionales y conservas el acceso hasta el final del ciclo facturado. No obstante, respetamos plenamente el derecho de retracto, arrepentimiento, reversión de pago y garantías legales vigentes en tu país (por ejemplo, si solicitas la cancelación dentro del plazo legal de retracto aplicable tras tu compra o ante un cobro indebido). Escríbenos a support@growing.family y lo gestionamos.</p>
+<p>El período de prueba existe para que conozcas el método sin costo antes de pagar. Por regla general, una vez iniciado un período pago no realizamos reembolsos proporcionales y conservas el acceso hasta el final del ciclo facturado. No obstante, respetamos plenamente el derecho de retracto, arrepentimiento, reversión de pago y garantías legales vigentes en tu país (por ejemplo, si solicitas la cancelación dentro del plazo legal de retracto aplicable tras tu compra o ante un cobro indebido). Escríbenos desde el <a href="#formulario">formulario de esta página</a> y lo gestionamos.</p>
 <h3>¿Qué formas de pago aceptan?</h3>
 <p>Aceptamos tarjetas de crédito y débito. Puedes ver el precio y los planes en la sección Cómo empezar del portal.</p>
 <h3>¿Puedo cambiar de plan mensual a anual, o al revés?</h3>
@@ -27,7 +27,7 @@ return array(
 <h3>Desinstalé la app. ¿Eso cancela mi suscripción?</h3>
 <p>No. Borrar la app de tu celular no cancela nada ni detiene el cobro. Para cancelar, hazlo desde la sección de tu cuenta en el portal, o escríbenos.</p>
 <h3>Vi un cargo que no reconozco.</h3>
-<p>Escríbenos a support@growing.family con el correo de tu cuenta y, si puedes, la fecha y el monto del cargo. Los temas de cobro los atendemos con prioridad.</p>' ),
+<p>Escríbenos desde el <a href="#formulario">formulario de esta página</a> con el correo de tu cuenta y, si puedes, la fecha y el monto del cargo. Los temas de cobro los atendemos con prioridad.</p>' ),
 	's2_texto_2' => array( '2. Puede que tu respuesta ya esté aquí', 'Texto 2', 'p', 'Ver también: <a href="" class="color-barium fw-semibold">Cómo empezar</a>' ),
 	's2_titulo_3' => array( '2. Puede que tu respuesta ya esté aquí', 'Título 3', 't', '— Tu cuenta y el acceso —' ),
 	's2_lista_2' => array( '2. Puede que tu respuesta ya esté aquí', 'Lista desplegable 2 (cada «Encabezado 3» es un elemento)', 'r', '<h3>Pagué y no puedo entrar. ¿Qué hago?</h3>
@@ -54,7 +54,7 @@ return array(
 	's2_lista_4' => array( '2. Puede que tu respuesta ya esté aquí', 'Lista desplegable 4 (cada «Encabezado 3» es un elemento)', 'r', '<h3>¿Qué datos recogen de mi hija o hijo?</h3>
 <p>Los mínimos: su nombre, su fecha de nacimiento y si es niña o niño. Usamos la fecha de nacimiento solo para asignarle su personaje (Max o Ana) y para que el método avance a la espiral que le corresponde a medida que crece. Ningún otro dato personal suyo, y nunca compartimos esa información.</p>
 <h3>¿Cómo reviso, cambio o borro los datos de mi cuenta?</h3>
-<p>Tú tienes el control. Desde la sección de tu cuenta puedes ver y editar en cualquier momento los datos de cada perfil —nombre, fecha de nacimiento y si es niña o niño—, borrarlos, o eliminar la cuenta entera. Si prefieres que lo hagamos por ti, escríbenos a support@growing.family. Puedes consultar cómo tratamos estos datos en nuestra Política de Privacidad.</p>
+<p>Tú tienes el control. Desde la sección de tu cuenta puedes ver y editar en cualquier momento los datos de cada perfil —nombre, fecha de nacimiento y si es niña o niño—, borrarlos, o eliminar la cuenta entera. Si prefieres que lo hagamos por ti, escríbenos desde el <a href="#formulario">formulario de esta página</a> (tema «Privacidad»). Puedes consultar cómo tratamos estos datos en nuestra Política de Privacidad.</p>
 <h3>¿Cómo dejo de recibir sus correos?</h3>
 <p>En cada correo que te enviamos hay un enlace para darte de baja, al final. Un toque y listo. Solo seguirás recibiendo los avisos esenciales de tu cuenta —como los relacionados con tu cobro o tu acceso—, porque son parte del servicio.</p>
 <h3>¿La app tiene publicidad o compras dentro para mi hija o hijo?</h3>
@@ -64,6 +64,6 @@ return array(
 	's3_texto_1' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 1', 'p', 'Cuéntanos qué pasa y te ayudamos. Con estos datos nos llega todo lo necesario para resolverlo rápido:' ),
 	's3_imagen_1' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Imagen 1', 'i', array( 'src' => 'https://growing.family/wp-content/uploads/2026/09/icono-atencion.svg', 'alt' => 'Icono atencion' ) ),
 	's3_texto_2' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 2', 'p', 'Te respondemos en español. Las consultas generales, en un máximo de uno a dos días hábiles. Y los casos de cobro, o de no poder entrar después de pagar, los atendemos con prioridad: recibirás un acuse de inmediato y una respuesta en menos de 24 horas.' ),
-	's3_texto_3' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 3', 'p', '¿Prefieres tu correo? También puedes escribirnos a <a href="mailto:support@growing.family" class="color-barium fw-semibold">support@growing.family</a>.' ),
+	's3_texto_3' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 3', 'p', 'Si tu consulta es sobre tus datos personales (verlos, corregirlos o borrarlos), elige el tema «Privacidad» en el formulario.' ),
 	's3_texto_4' => array( '3. ¿No encontraste lo que buscabas? Escríbenos', 'Texto 4', 'p', 'Growing Family acompaña la crianza y el vínculo con tu hija o hijo. Su contenido tiene fines de acompañamiento y no reemplaza el consejo médico o psicológico profesional. Ante cualquier preocupación sobre su salud o desarrollo, consulta a un profesional.' ),
 );

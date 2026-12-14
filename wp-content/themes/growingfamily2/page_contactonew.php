@@ -58,7 +58,7 @@ get_header();
         </div>
     </section>
     <!-- Form Section -->
-    <section class="section-focus white-bg">
+    <section class="section-focus white-bg" id="formulario">
         <div class="container">
             <div class="focus-content reveal-item reveal-visible text-center">
                 <h2 class="hero-title"><?php gwf_pt( 's3_titulo_1' ); ?></h2>
